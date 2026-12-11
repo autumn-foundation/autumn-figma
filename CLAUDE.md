@@ -2,21 +2,25 @@
 
 ## Commands
 
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
 ```sh
 export PATH="$HOME/.cargo/bin:$PATH"
 export CARGO_BUILD_JOBS=2
 export CARGO_TARGET_DIR=~/workspace/autumn-arena/target   # shared arena dir; never cargo clean
 export TMPDIR=~/workspace/.tmp-cargo                      # /tmp is a 512MB tmpfs
 
-cargo fmt --all -- --check
-cargo clippy --locked --all-targets --all-features -- -D warnings
-cargo test --locked --all-targets --all-features
+cargo xtask fmt
+cargo xtask clippy
+cargo xtask test
 UPDATE_GOLDEN=1 cargo test --test golden   # after an intended output change; review the diff
-cargo run -- --config examples/todo-app/figma.toml generate --check
+cargo xtask example-check                  # the example is in sync with its snapshot
+cargo xtask example-build && cargo xtask e2e-setup && cargo xtask e2e   # browser smoke test
+cargo xtask ci                             # each CI gate, in order
 ```
 
 All gates must be green before push. CI runs the latest stable clippy, so
-also run `rustup run stable cargo clippy ...` when it is newer than the
+also run `rustup run stable cargo xtask clippy` when it is newer than the
 local toolchain. `Cargo.lock` is committed.
 
 The fixtures come from scripts: `tests/fixtures/gen_todo_fixture.py` and
