@@ -11,6 +11,10 @@ keywords = ["autumn", "figma", "maud", "htmx", "codegen"]
 categories = ["web-programming", "command-line-utilities", "development-tools"]
 exclude = [".github/", "docs/", "examples/", "tests/golden/", "tests/fixtures/", "CLAUDE.md", "clippy.toml", "proptest-regressions/"]
 
+[workspace]
+# The xtask crate is the task runner. It is not published.
+members = [".", "xtask"]
+
 [[bin]]
 name = "autumn-figma"
 path = "src/main.rs"
