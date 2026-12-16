@@ -4,6 +4,8 @@
 
 ### Changed
 
+- The example app and the README target `autumn-web` 0.12. The generated
+  code needs no change.
 - The example app and the README target `autumn-web` 0.11. The generated
   code needs no change.
 - The example app and the README target `autumn-web` 0.10. The generated
